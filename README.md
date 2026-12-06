@@ -1,124 +1,126 @@
+> **Catatan:** Ini adalah terjemahan Bahasa Indonesia dari README resmi proyek [multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager) (upstream oleh [ldjx7](https://github.com/ldjx7)). Untuk versi asli berbahasa Mandarin, lihat repositori upstream di [https://github.com/ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager).
+
 # 叠号（Multi-Agent Account Manager）
 
 [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
 
-## 加入「叠号」AI 交流群
+## Gabung ke Grup Diskusi AI 「叠号」
 
 <p>
-  <img src="public/community-qr.jpg" alt="叠号 QQ 交流群二维码" width="220" />
-  <img src="public/community-wechat-qr.jpg" alt="叠号微信交流群二维码" width="220" />
+  <img src="public/community-qr.jpg" alt="Kode QR grup diskusi QQ 叠号" width="220" />
+  <img src="public/community-wechat-qr.jpg" alt="Kode QR grup diskusi WeChat 叠号" width="220" />
 </p>
 
-> 问题反馈 · 许愿新 AI 平台适配 · 交流多账号玩法｜QQ 群号 **`1134249277`** · 微信扫码入群 · [Telegram 交流群](https://t.me/+MvesIGdQFGxiODk9)
+> Umpan balik masalah · Permintaan adaptasi platform AI baru · Diskusi cara bermain multi-akun｜Nomor grup QQ **`1134249277`** · Pindai kode QR WeChat untuk bergabung · [Grup Diskusi Telegram](https://t.me/+MvesIGdQFGxiODk9)
 
-基于 Tauri 2 构建的跨平台（macOS / Windows / Android / iOS）AI 助手多账号隔离与快速切换工具，安装后应用名称为 **叠号**。
+Alat isolasi multi-akun dan peralihan cepat untuk asisten AI lintas platform (macOS / Windows / Android / iOS) yang dibangun dengan Tauri 2; nama aplikasi setelah dipasang adalah **叠号**.
 
-## 支持服务与核心特性
+## Layanan yang Didukung & Fitur Utama
 
-| 服务 | 状态 | 说明 |
+| Layanan | Status | Keterangan |
 | --- | --- | --- |
-| **Muse · Meta** | 已启用 | 独立会话隔离、原生 Noise/Protobuf 协议通道（含富媒体回传）、邮箱识别、额度明细与额外额度同步、Space 预览 |
-| **Hark** | 已启用 | 独立会话隔离、原生协议收发与系统浏览器 PKCE 免粘贴登录、邮箱识别、每日/每月双上限额度同步 |
-| **Cue（`cue.im`）** | 已启用 | 原生 RPC + Socket.IO 流式协议、Google OAuth 免粘贴登录、多角色（官方 Agent 同步 + 自定义角色独立会话与群聊绑定）、每日/额外积分同步 |
-| **小豆（豆包原生通道）** | 已启用 | 纯原生协议流式单聊与群聊协作，支持手机号验证码、手机扫码、Cookie 三种方式免网页接入 |
-| **ChatGPT · Dot** | 已启用 | OpenAI 官方 OAuth PKCE（`localhost:1455` 自动回调）、原生 `aeon` 协议直连单聊/群聊、5 小时/周限额与 Credits 额度实时同步 |
-| **外部 API / CLI / 自定义站点** | 单聊/群聊可用 | OpenAI 兼容 API 与本地 CLI 支持群聊协同；支持添加 ChatGPT / Claude / Gemini 等自定义隔离网页站点 |
+| **Muse · Meta** | Diaktifkan | Isolasi sesi independen, kanal protokol asli Noise/Protobuf (termasuk pengembalian media kaya), pengenalan email, detail kuota dan sinkronisasi kuota tambahan, pratinjau Space |
+| **Hark** | Diaktifkan | Isolasi sesi independen, pengiriman dan penerimaan protokol asli serta login PKCE tanpa tempel lewat browser sistem, pengenalan email, sinkronisasi kuota batas atas ganda harian/bulanan |
+| **Cue（`cue.im`）** | Diaktifkan | Protokol streaming RPC + Socket.IO asli, login Google OAuth tanpa tempel, multi-peran (sinkronisasi Agent resmi + peran kustom dengan sesi independen dan pengikatan obrolan grup), sinkronisasi poin harian/tambahan |
+| **小豆（豆包原生通道）** | Diaktifkan | Obrolan tunggal dan kolaborasi grup lewat streaming protokol asli murni, mendukung tiga cara akses tanpa halaman web: kode verifikasi nomor ponsel, pindai kode QR ponsel, dan Cookie |
+| **ChatGPT · Dot** | Diaktifkan | OAuth PKCE resmi OpenAI (callback otomatis `localhost:1455`), koneksi langsung protokol asli `aeon` untuk obrolan tunggal/grup, sinkronisasi real-time kuota 5 jam/mingguan dan saldo Credits |
+| **API Eksternal / CLI / Situs Kustom** | Obrolan tunggal/grup tersedia | API yang kompatibel dengan OpenAI dan CLI lokal mendukung kolaborasi grup; mendukung penambahan situs web terisolasi kustom seperti ChatGPT / Claude / Gemini |
 
-- **桌面端微信风格三栏布局与紧凑额度展示**：
-  - 顶部支持 **「导航」「列表」** 独立折叠切换，配合左侧栏可拖拽窄栏自动折叠。
-  - 账号列表提供左侧 **紧凑额度进度条与简短重置倒计时**，鼠标悬浮自动弹出非遮挡 **完整额度 / 额外额度 / Credits 悬浮明细卡**。
-  - 顶部工具栏内置 **「智能切号」**（一键切至同平台剩余额度最高账号）、**「额度排序」**、**「刷额度」**、**「总览」** 与 **「+ 自定义站点」**。
-- **原生级多账号隔离**：macOS 与 iOS（iOS 17+）使用独立 UUID `WKWebsiteDataStore`，Windows 使用独立 WebView2 `UserDataFolder`，Android 使用独立 WebView `MULTI_PROFILE`。
-- **原生轻量单聊 & 协议直连通道（全端）**：
-  - **Muse**：基于 GraphQL 网关与 `Noise_XX_25519_AESGCM_SHA256` 加密 WebSocket + Protobuf 协议直连对话与多媒体回传，受限或异常时自动回退 WebView。
-  - **Hark**：基于 `/api/conversations/main`、`/api/sync/poll`、`/api/messages/send` 实现原生收发与附件抓取；支持拉起系统默认浏览器完成 PKCE + Loopback OAuth 自动授权并写入 `.hark.com` Cookie。
-  - **Cue（`cue.im`）**：基于 `UserService` / `SessionService` RPC 与 Socket.IO 流式通道实现原生单聊、群聊与积分同步，支持顶部 **角色栏**（一键 **「同步 Agent」** 拉取官方云端 Agent，或点击 **「+ 角色」** 创建独立历史的本地自定义角色，避免串聊）。
-  - **小豆 / ChatGPT Dot**：全协议原生直连通道（Dot 支持 `localhost:1455` 官方 OAuth 回调与 `/backend-api/wham/usage` 实时限额同步），无需驻留对应网页即可收发与参与群聊。
-  - **轻量单聊卡片（Hark / Muse 一键切换）**：支持在账号行 ⚡ 图标或「账号设置」中开启原生轻量单聊（直接对话、自动审批与交互授权卡片、Markdown 链接外链跳转、导出对话与全文搜索），释放右侧/后台 WebView 内存；遇到复杂网页操作可一键切回网页端。
-- **字体与界面缩放 & 中英文切换**：
-  - 支持在设置中选择 **「界面语言」**（简体中文 / English 实时生效）。
-  - 支持 **「字体与界面缩放」**（`70%–150%`，常用档位 `80% / 90% / 100% / 110% / 125%`），实时预览且取消自动回滚，主界面与右侧内置网页零空隙同步缩放；桌面端同时支持 `Cmd/Ctrl + +/-/0` 快捷缩放与右侧网页 `Ctrl + 滚轮` 微调。
-- **消息提醒与通知音效**：
-  - 支持协议直聊与群聊 AI 回复 **弹出系统通知**、**播放提示音**、**提示音音量（10%–100%）** 与 **仅窗口后台或非当前会话时提醒**。
-  - 内置 **4 套无版权原创提示音**（**清脆琉璃 / 轻快气泡 / 温暖木琴 / 柔和钢琴**），并支持上传 `MP3 / WAV / M4A / OGG`（`2MB` 以内）自定义音频与一键试听。
-- **移动端微信 / QQ 风格布局（iOS / Android）**：
-  - 底部提供 **「消息」「联系人」「我的」** 三栏导航，支持右上角 `+` 快捷菜单；「联系人」采用 QQ 风格可折叠分组（我的群聊 / Muse / Hark / Cue / 小豆 / Dot / API·CLI 成员 / 自定义站点）与即时搜索；单聊与群聊采用全屏沉浸布局、左右对称头像与居中 5 分钟/跨日时间分段；全局同步、设置、主题、代理池管理与检查更新统一收拢于 **「我的」** 页面。
-- **多账号群聊协作（全端）**：
-  - 桌面端支持混编网页与协议成员，移动端（iOS / Android）通过原生协议直连与 OpenAI API 参与群聊；支持 **Cue 角色绑定** 及 `@成员(渠道)` 消除跨渠道同名账号歧义，并支持协议渠道多媒体附件直接展示与下载。
-  - 支持 **并行讨论**、**评审流**、**A2A 接力** 三种协作模式，支持 `@成员`、`@渠道` 与 `@全体` 点名路由；按渠道自动选号时基于剩余额度智能选择并支持失败自动冷却切换。
-  - 支持 **共享上下文 & 技能（Skills）**、**成员角色设定**、**沉淀本轮结论**、**新建话题**、**站点选择器适配器自定义覆盖** 等进阶编排能力；Windows WebView2 支持文件拖拽与下载接管。
-- **多端端到端加密同步（四端互通）**：
-  - **支持按账号勾选同步/导出** 与独立 **「包含账号代理配置」** 开关（默认关闭，跨设备推荐关闭）。
-  - **局域网直传扫码**：自动过滤代理 TUN / 虚拟网卡并识别真实物理局域网 IP，使用 `AES-256-GCM` 端到端加密，3 分钟或最多 3 次拉取后自动关闭；iOS / Android 支持原生相机扫码一键拉取合并。
-  - **可选 Cloudflare 零知识加密中转通道（默认关闭）**：跨网或开启代理不便局域网直连时可手动开启（默认接入 `https://sync.ldjx7.qzz.io`，也可自建 [`relay-worker/`](relay-worker)）；本地生成一次性 256-bit 密钥且仅含于二维码/同步串中，服务端仅暂存密文、3 分钟或拉取后立即销毁。
-  - **多后端云端加密无感同步**：支持 **WebDAV**（坚果云/Nextcloud/AList/NAS）、**GitHub 私有 Gist**（留空自动创建）、**自建 Cloudflare Worker 持久化槽位**（`relay-worker/` `/v1/cloud/:slot`）与 **自定义 HTTP 端点**（S3/R2 预签名或自建 `GET/PUT`）；支持 **登录后 3 秒自动秒传**、**切回前台 / 掉线自动拉取恢复**（按单账号登录时间戳防覆盖）以及 **配置二维码（`maam-cloud-cfg://`）跨端一键绑定**。
-  - **`.maam` 加密备份文件**：支持导出与导入账号配置、代理、时区、群聊及隔离容器 Cookie 登录态；落盘采用只增不删的增量合并，保留本地已有数据。
-- **同代理防限流保活与检测频控（桌面端）**：
-  - 支持「同代理仅保活当前账号」与自定义「后台静默保活 / 额度检测间隔」（`0–120` 分钟，设为 `0` 仅手动刷新）。
-- **工具权限自动审批 & 登录态校验恢复（全端）**：
-  - 自动识别协议直连及保活网页中的安全读写授权请求并拦截删除/注销/退出/支付等高危操作；自动检测掉线/异常受限页并提供一键 **清理重登**。
-- **代理池进阶 & 全局前置线路二级中转**：
-  - 支持每个账号独立 HTTP / SOCKS5 代理，以及 **跨渠道路由器代理池**（支持机场订阅 Clash/Base64 与 `vmess / vless / ss / trojan / hysteria2 / tuic` 节点解析、地区过滤、按目标平台入口真实测速、**绕过系统 TUN 直连节点**、单账号固定节点、Resin `{account}` 模板与故障自动切换）。
-  - 桌面端新增 **全局前置线路代理（二级中转）**：可在代理池或单账号开启 `前置线路 → 落地 IP` 双层链式代理，本机无需开启 Clash / 小火箭系统代理即可经前置节点访问落地代理。
-- **快捷切号、托盘与更新**：
-  - 支持 `⌘1~9` / `Ctrl+1~9` 及 `⌘↑`/`⌘↓`/`⌘[`/`⌘]` 快捷切号，全局呼出/隐藏快捷键，关闭最小化到系统托盘，Cookie 有效期展示与一键复制，以及应用内 GitHub Releases `SHA-256` 校验覆盖更新。
+- **Tata letak tiga kolom ala WeChat di desktop dan tampilan kuota yang ringkas**:
+  - Bagian atas mendukung **「导航」「列表」** yang bisa dilipat secara independen, dipadukan dengan kolom kiri yang bisa diseret; kolom sempit akan terlipat otomatis.
+  - Daftar akun menyediakan **bilah progres kuota ringkas dan hitung mundur reset singkat** di sisi kiri; arahkan kursor untuk menampilkan otomatis kartu detail mengambang **kuota lengkap / kuota tambahan / Credits** yang tidak menutupi tampilan.
+  - Bilah alat atas dilengkapi **「智能切号」** (sekali klik beralih ke akun di platform yang sama dengan sisa kuota terbanyak), **「额度排序」**, **「刷额度」**, **「总览」**, dan **「+ 自定义站点」**.
+- **Isolasi multi-akun setingkat native**: macOS dan iOS (iOS 17+) menggunakan `WKWebsiteDataStore` dengan UUID independen, Windows menggunakan `UserDataFolder` WebView2 independen, Android menggunakan `MULTI_PROFILE` WebView independen.
+- **Obrolan tunggal ringan native & kanal koneksi langsung protokol (semua platform)**:
+  - **Muse**: koneksi langsung untuk percakapan dan pengembalian multimedia lewat gateway GraphQL serta WebSocket terenkripsi `Noise_XX_25519_AESGCM_SHA256` + protokol Protobuf; otomatis kembali ke WebView saat dibatasi atau terjadi anomali.
+  - **Hark**: pengiriman dan penerimaan native serta pengambilan lampiran lewat `/api/conversations/main`, `/api/sync/poll`, dan `/api/messages/send`; mendukung membuka browser default sistem untuk menyelesaikan otorisasi otomatis OAuth PKCE + Loopback dan menulis Cookie `.hark.com`.
+  - **Cue（`cue.im`）**: obrolan tunggal native, obrolan grup, dan sinkronisasi poin lewat RPC `UserService` / `SessionService` serta kanal streaming Socket.IO; mendukung **bilah peran** di bagian atas (sekali klik **「同步 Agent」** untuk mengambil Agent resmi dari cloud, atau klik **「+ 角色」** untuk membuat peran kustom lokal dengan riwayat independen, agar percakapan tidak tercampur).
+  - **小豆 / ChatGPT Dot**: kanal koneksi langsung sepenuhnya lewat protokol native (Dot mendukung callback OAuth resmi `localhost:1455` dan sinkronisasi kuota real-time lewat `/backend-api/wham/usage`), sehingga bisa mengirim/menerima pesan dan ikut obrolan grup tanpa perlu membuka halaman web terkait.
+  - **Kartu obrolan tunggal ringan (sekali klik beralih untuk Hark / Muse)**: mendukung pengaktifan obrolan tunggal ringan native lewat ikon ⚡ di baris akun atau di 「账号设置」 (percakapan langsung, persetujuan otomatis dan kartu otorisasi interaksi, tautan Markdown yang membuka tautan eksternal, ekspor percakapan dan pencarian teks lengkap), sehingga membebaskan memori WebView di sisi kanan/latar belakang; untuk operasi halaman web yang kompleks, bisa sekali klik kembali ke versi web.
+- **Skala font & antarmuka serta peralihan Bahasa Mandarin/Inggris**:
+  - Mendukung pemilihan **「界面语言」** di pengaturan (Mandarin Sederhana / English, berlaku real-time).
+  - Mendukung **「字体与界面缩放」** (`70%–150%`, pilihan umum `80% / 90% / 100% / 110% / 125%`), pratinjau real-time dan otomatis kembali ke semula saat dibatalkan; antarmuka utama dan halaman web bawaan di sisi kanan terskala serempak tanpa celah; di desktop juga mendukung pintasan zoom `Cmd/Ctrl + +/-/0` dan penyesuaian halus halaman web di sisi kanan dengan `Ctrl + roda mouse`.
+- **Pengingat pesan & efek suara notifikasi**:
+  - Mendukung balasan AI dari obrolan langsung dan obrolan grup lewat protokol untuk **menampilkan notifikasi sistem**, **memutar suara pemberitahuan**, **volume suara pemberitahuan (10%–100%)**, dan **hanya mengingatkan saat jendela di latar belakang atau bukan sesi saat ini**.
+  - Dilengkapi **4 set suara pemberitahuan orisinal bebas hak cipta** (**清脆琉璃 / 轻快气泡 / 温暖木琴 / 柔和钢琴**), serta mendukung unggah audio kustom `MP3 / WAV / M4A / OGG` (maksimal `2MB`) dan uji dengar sekali klik.
+- **Tata letak ala WeChat / QQ di perangkat seluler (iOS / Android)**:
+  - Bagian bawah menyediakan navigasi tiga kolom **「消息」「联系人」「我的」**, dengan menu pintas `+` di kanan atas; 「联系人」 memakai pengelompokan yang bisa dilipat ala QQ (obrolan grup saya / Muse / Hark / Cue / 小豆 / Dot / anggota API·CLI / situs kustom) dan pencarian instan; obrolan tunggal dan obrolan grup memakai tata letak imersif layar penuh, avatar simetris kiri-kanan, dan pembagian waktu terpusat setiap 5 menit/lintas hari; sinkronisasi global, pengaturan, tema, pengelolaan kumpulan proxy, dan pemeriksaan pembaruan semuanya dikumpulkan di halaman **「我的」**.
+- **Kolaborasi obrolan grup multi-akun (semua platform)**:
+  - Desktop mendukung campuran anggota web dan anggota protokol, sedangkan perangkat seluler (iOS / Android) ikut obrolan grup lewat koneksi langsung protokol native dan OpenAI API; mendukung **pengikatan peran Cue** serta `@anggota(saluran)` untuk menghilangkan ambiguitas akun bernama sama di saluran berbeda, serta mendukung tampilan dan unduhan langsung lampiran multimedia dari saluran protokol.
+  - Mendukung tiga mode kolaborasi: **diskusi paralel**, **aliran peninjauan**, dan **estafet A2A**; mendukung penyebutan `@anggota`, `@saluran`, dan `@semua` untuk perutean; saat memilih nomor otomatis berdasarkan saluran, pemilihan dilakukan secara cerdas berdasarkan sisa kuota dan mendukung peralihan otomatis dengan pendinginan (cooldown) saat gagal.
+  - Mendukung kemampuan orkestrasi lanjutan seperti **konteks bersama & Skills**, **pengaturan peran anggota**, **merangkum kesimpulan putaran ini**, **topik baru**, dan **penimpaan kustom adaptor pemilih situs**; WebView2 di Windows mendukung seret-dan-letakkan file serta pengambilalihan unduhan.
+- **Sinkronisasi terenkripsi ujung-ke-ujung multi-perangkat (empat platform saling terhubung)**:
+  - **Mendukung pencentangan per akun untuk sinkronisasi/ekspor** dan sakelar independen **「包含账号代理配置」** (default mati; untuk lintas perangkat disarankan tetap mati).
+  - **Transfer langsung LAN dengan pindai kode QR**: otomatis menyaring proxy TUN / kartu jaringan virtual dan mengenali IP LAN fisik yang sebenarnya, menggunakan enkripsi ujung-ke-ujung `AES-256-GCM`, otomatis menutup setelah 3 menit atau maksimal 3 kali pengambilan; iOS / Android mendukung pindai kode QR dengan kamera native untuk sekali pengambilan dan penggabungan.
+  - **Saluran relay terenkripsi zero-knowledge Cloudflare opsional (default mati)**: bisa diaktifkan manual saat lintas jaringan atau saat proxy menyulitkan koneksi langsung LAN (default terhubung ke `https://sync.ldjx7.qzz.io`, atau bisa membangun sendiri [`relay-worker/`](relay-worker)); kunci 256-bit sekali pakai dibuat secara lokal dan hanya ada di dalam kode QR/string sinkronisasi; server hanya menyimpan sementara ciphertext dan langsung menghancurkannya setelah 3 menit atau setelah diambil.
+  - **Sinkronisasi cloud multi-backend terenkripsi tanpa gesekan**: mendukung **WebDAV** (Nutstore/Nextcloud/AList/NAS), **Gist privat GitHub** (otomatis dibuat jika dikosongkan), **slot persisten Cloudflare Worker yang dibangun sendiri** (`relay-worker/` `/v1/cloud/:slot`), dan **endpoint HTTP kustom** (pre-signed S3/R2 atau `GET/PUT` yang dibangun sendiri); mendukung **unggah instan otomatis 3 detik setelah login**, **pengambilan dan pemulihan otomatis saat kembali ke foreground / koneksi terputus** (mencegah penimpaan berdasarkan timestamp login per akun), serta **pengikatan sekali klik lintas perangkat lewat kode QR konfigurasi (`maam-cloud-cfg://`)**.
+  - **File cadangan terenkripsi `.maam`**: mendukung ekspor dan impor konfigurasi akun, proxy, zona waktu, obrolan grup, serta status login Cookie dari container isolasi; saat disimpan di disk, penggabungan dilakukan secara inkremental (hanya tambah, tidak hapus) dan data lokal yang sudah ada tetap dipertahankan.
+- **Anti-pembatasan laju (rate limit) dengan keep-alive proxy yang sama & kontrol frekuensi deteksi (desktop)**:
+  - Mendukung 「同代理仅保活当前账号」 dan 「后台静默保活 / 额度检测间隔」 kustom (`0–120` menit; bila diatur `0`, hanya penyegaran manual).
+- **Persetujuan otomatis izin alat & pemeriksaan/pemulihan status login (semua platform)**:
+  - Otomatis mengenali permintaan otorisasi baca/tulis yang aman di obrolan langsung protokol dan halaman web keep-alive, serta memblokir operasi berisiko tinggi seperti hapus /注销/ keluar / pembayaran; otomatis mendeteksi halaman yang terputus / dibatasi secara abnormal dan menyediakan **清理重登** sekali klik.
+- **Kumpulan proxy lanjutan & relay dua lapis lewat jalur depan global**:
+  - Mendukung proxy HTTP / SOCKS5 independen untuk setiap akun, serta **kumpulan proxy router lintas saluran** (mendukung parsing node `vmess / vless / ss / trojan / hysteria2 / tuic` dari langganan airport Clash/Base64, penyaringan berdasarkan wilayah, uji kecepatan nyata berdasarkan pintu masuk platform target, **koneksi langsung ke node dengan melewati TUN sistem**, node tetap untuk satu akun, template Resin `{account}`, dan peralihan otomatis saat gagal).
+  - Desktop menambahkan **proxy jalur depan global (relay dua lapis)**: proxy berantai dua lapis `前置线路 → 落地 IP` bisa diaktifkan di kumpulan proxy atau pada satu akun, sehingga perangkat ini bisa mengakses proxy tujuan lewat node depan tanpa perlu mengaktifkan proxy sistem Clash / 小火箭.
+- **Peralihan akun cepat, tray, dan pembaruan**:
+  - Mendukung pintasan peralihan akun `⌘1~9` / `Ctrl+1~9` serta `⌘↑`/`⌘↓`/`⌘[`/`⌘]`, pintasan global untuk memunculkan/menyembunyikan, meminimalkan ke tray sistem saat ditutup, tampilan masa berlaku Cookie dan salin sekali klik, serta pembaruan menimpa (overwrite) di dalam aplikasi dengan verifikasi `SHA-256` dari GitHub Releases.
 
 ---
 
-## 核心功能使用说明
+## Panduan Penggunaan Fitur Utama
 
-### 1. 应用设置全览（桌面端 / 移动端）
+### 1. Gambaran Lengkap Pengaturan Aplikasi (Desktop / Seluler)
 
-桌面端点击左下角 **「设置」**（移动端前往 **「我的 → 应用设置」**）即可统一配置界面、协议、通知与保活策略：
+Di desktop, klik **「设置」** di kiri bawah (di perangkat seluler, buka **「我的 → 应用设置」**) untuk mengonfigurasi antarmuka, protokol, notifikasi, dan strategi keep-alive secara terpadu:
 
-| 设置项 | 默认值 / 选项 | 说明 |
+| Item Pengaturan | Nilai Default / Pilihan | Keterangan |
 | --- | --- | --- |
-| **界面语言** | `简体中文` / `English` | 切换后实时生效，支持中英文完整界面。 |
-| **字体与界面缩放** | `70%–150%`（常用 `80/90/100/110/125%`） | 实时预览主界面与内置网页字号（零空隙联动）；桌面端支持 `Cmd/Ctrl + +/-/0`，右侧网页支持 `Ctrl + 滚轮` 微调，点「取消」自动回滚。 |
-| **关闭主窗口时最小化到系统托盘**（桌面） | 开启 | 关闭主窗口时不退出进程，保留托盘图标与后台协议消息收发；可在托盘菜单彻底退出。 |
-| **自动审批权限请求** | 开启 | 自动允许协议单聊/群聊及保活网页中的安全读写授权，拦截删除、注销、退出登录、支付、改密等高危操作。 |
-| **同代理仅保活当前账号**（桌面） | 开启 | 未配独立代理或共用同一代理的同平台账号仅保持当前活跃窗口，切号自动释放旧窗口防 IP 限流；已各自配独立出口代理时可关闭以恢复全量后台预热。 |
-| **启用协议直连加速** | 开启 | 覆盖 Hark / Muse / Cue / 小豆（Dot 固定原生协议），异常或受限时自动回退右侧 WebView。 |
-| **消息提醒与提示音** | 通知 + `清脆琉璃`（音量 `85%`） | 覆盖协议直聊与群聊 AI 回复，支持「仅窗口后台或非当前会话时提醒」、4 套内置音效（清脆琉璃 / 轻快气泡 / 温暖木琴 / 柔和钢琴）、音量调节、自定义上传音频（`2MB` 以内）与「测试通知 / 试听」。 |
-| **后台静默保活 / 额度检测间隔**（桌面） | `15 分钟`（`0–120`） | 快捷档位 `5 分钟 / 15 分钟 / 30 分钟 / 仅手动 (0)`；约束切回窗口与定时轮询频率。 |
-| **全局呼出 / 隐藏快捷键**（桌面） | `CommandOrControl+Shift+M` | 任意应用中快速呼出/隐藏主窗口，预设支持 `Alt+Space`、`Cmd/Ctrl+Alt+A` 或禁用。 |
-| **多账号独立代理池** | 快捷入口 | 直接跳转管理路由器代理池与全局前置中转线路。 |
-| **协议接口抓包诊断**（桌面） | 关闭 | 调试权限弹窗与文件上传接口用，点击「导出抓包」会自动脱敏 Cookie 与密钥。 |
+| **界面语言** | `简体中文` / `English` | Berlaku real-time setelah beralih; mendukung antarmuka lengkap Mandarin dan Inggris. |
+| **字体与界面缩放** | `70%–150%`（umum `80/90/100/110/125%`） | Pratinjau real-time ukuran font antarmuka utama dan halaman web bawaan (terskala serempak tanpa celah); di desktop mendukung `Cmd/Ctrl + +/-/0`, halaman web di sisi kanan mendukung penyesuaian halus dengan `Ctrl + roda mouse`; klik 「取消」 untuk kembali otomatis. |
+| **关闭主窗口时最小化到系统托盘**（desktop） | Aktif | Saat jendela utama ditutup, proses tidak keluar; ikon tray dan pengiriman/penerimaan pesan protokol di latar belakang tetap dipertahankan; bisa keluar sepenuhnya lewat menu tray. |
+| **自动审批权限请求** | Aktif | Otomatis mengizinkan otorisasi baca/tulis yang aman di obrolan tunggal/grup protokol dan halaman web keep-alive, serta memblokir operasi berisiko tinggi seperti hapus,注销, keluar, pembayaran, dan ubah kata sandi. |
+| **同代理仅保活当前账号**（desktop） | Aktif | Akun di platform yang sama yang tidak memiliki proxy independen atau berbagi proxy yang sama hanya mempertahankan jendela aktif saat ini; saat beralih akun, jendela lama dilepas otomatis untuk mencegah pembatasan IP; bila setiap akun sudah memiliki proxy keluar independen, bisa dimatikan untuk memulihkan pemanasan latar belakang penuh. |
+| **启用协议直连加速** | Aktif | Mencakup Hark / Muse / Cue / 小豆 (Dot selalu memakai protokol native); otomatis kembali ke WebView di sisi kanan saat terjadi anomali atau pembatasan. |
+| **消息提醒与提示音** | Notifikasi + `清脆琉璃`（volume `85%`） | Mencakup balasan AI dari obrolan langsung dan obrolan grup lewat protokol; mendukung 「仅窗口后台或非当前会话时提醒」, 4 set efek suara bawaan (清脆琉璃 / 轻快气泡 / 温暖木琴 / 柔和钢琴), pengaturan volume, unggah audio kustom (maksimal `2MB`), serta 「测试通知 / 试听」. |
+| **后台静默保活 / 额度检测间隔**（desktop） | `15 分钟`（`0–120`） | Pilihan cepat `5 分钟 / 15 分钟 / 30 分钟 / 仅手动 (0)`; membatasi frekuensi saat kembali ke jendela dan polling terjadwal. |
+| **全局呼出 / 隐藏快捷键**（desktop） | `CommandOrControl+Shift+M` | Memunculkan/menyembunyikan jendela utama dengan cepat dari aplikasi mana pun; preset mendukung `Alt+Space`, `Cmd/Ctrl+Alt+A`, atau dinonaktifkan. |
+| **多账号独立代理池** | Pintasan | Langsung menuju pengelolaan kumpulan proxy router dan jalur relay depan global. |
+| **协议接口抓包诊断**（desktop） | Mati | Untuk keperluan debug popup izin dan antarmuka unggah file; klik 「导出抓包」 akan otomatis menyamarkan Cookie dan kunci. |
 
 <p align="center">
-  <img src="docs/screenshots/desktop-v05-settings-general.png" alt="桌面端设置：语言、字体与界面缩放、保活与协议直连" width="49%" />
-  <img src="docs/screenshots/desktop-v05-settings-notify.png" alt="桌面端设置：消息提醒与内置/自定义提示音、保活间隔与快捷键" width="49%" />
+  <img src="docs/screenshots/desktop-v05-settings-general.png" alt="Pengaturan desktop: bahasa, skala font dan antarmuka, keep-alive, dan koneksi langsung protokol" width="49%" />
+  <img src="docs/screenshots/desktop-v05-settings-notify.png" alt="Pengaturan desktop: pengingat pesan dan suara pemberitahuan bawaan/kustom, interval keep-alive, dan pintasan" width="49%" />
 </p>
 
-### 2. ChatGPT Dot 与小豆原生协议接入
+### 2. Akses Protokol Native ChatGPT Dot dan 小豆
 
-1. **ChatGPT · Dot**：点击 `ChatGPT · Dot` 右侧 `+ 新增`，选择 **官方 OAuth 登录** 拉起系统浏览器完成 OpenAI 授权后自动回调 `localhost:1455` 接入 `aeon` 原生通道；账号栏自动同步 **5 小时限额、周限额与 Credits 余额**（鼠标悬浮账号行展示完整明细），支持直接单聊或加入多 AI 群聊。
-2. **小豆（豆包原生通道）**：点击 `+ 新增` 可通过 **手机号验证码（打开官方安全认证窗口）**、**抖音 / 豆包 / 小豆 App 扫码** 或 **粘贴 Cookie** 接入，纯协议直连无需加载豆包网页端。
+1. **ChatGPT · Dot**: klik `+ 新增` di sebelah kanan `ChatGPT · Dot`, pilih **login OAuth resmi** untuk membuka browser sistem dan menyelesaikan otorisasi OpenAI, lalu callback otomatis ke `localhost:1455` untuk masuk ke kanal native `aeon`; kolom akun otomatis menyinkronkan **kuota 5 jam, kuota mingguan, dan saldo Credits** (arahkan kursor ke baris akun untuk melihat detail lengkap), serta mendukung obrolan langsung atau bergabung ke obrolan grup multi-AI.
+2. **小豆（豆包原生通道）**: klik `+ 新增` untuk masuk lewat **kode verifikasi nomor ponsel (membuka jendela autentikasi keamanan resmi)**, **pindai kode QR lewat App 抖音 / 豆包 / 小豆**, atau **tempel Cookie**; koneksi langsung sepenuhnya lewat protokol, tanpa perlu memuat halaman web 豆包.
 
-### 3. Cue 多角色（Agent 同步 + 自定义角色）与群聊绑定
+### 3. Multi-Peran Cue (Sinkronisasi Agent + Peran Kustom) dan Pengikatan Obrolan Grup
 
-1. **官方 Agent vs 自定义角色**：进入任意 Cue 会话顶部可见 **角色栏**：
-   - **「同步 Agent」**：从 Cue 云端拉取账号下配置的官方 Agent 列表（每个官方 Agent 使用各自云端独立对话）。
-   - **「+ 角色」**：创建本地自定义角色（指定名称与系统设定/人设）。每个自定义角色拥有 **完全隔离的本地消息记录与 Topic**，切换角色时不会与主会话或其他角色串聊。
-2. **群聊角色绑定**：在创建或编辑多 AI 群聊时，已登录的 Cue 成员可在成员角色设置中绑定指定官方 Agent 或自定义角色，让同一 Cue 账号以特定专业身份参与并行/评审/A2A 协作。
+1. **Agent resmi vs peran kustom**: masuk ke sesi Cue mana pun, di bagian atas akan terlihat **bilah peran**:
+   - **「同步 Agent」**: mengambil daftar Agent resmi yang dikonfigurasi di bawah akun dari cloud Cue (setiap Agent resmi memakai percakapan independen masing-masing di cloud).
+   - **「+ 角色」**: membuat peran kustom lokal (tentukan nama dan pengaturan sistem/kepribadian). Setiap peran kustom memiliki **riwayat pesan dan Topic lokal yang sepenuhnya terisolasi**; saat beralih peran, percakapan tidak akan tercampur dengan sesi utama atau peran lain.
+2. **Pengikatan peran obrolan grup**: saat membuat atau mengedit obrolan grup multi-AI, anggota Cue yang sudah login bisa mengikat Agent resmi atau peran kustom tertentu di pengaturan peran anggota, sehingga akun Cue yang sama bisa berpartisipasi dalam kolaborasi paralel/peninjauan/A2A dengan identitas profesional tertentu.
 
 <p align="center">
-  <img src="docs/screenshots/desktop-v05-cue-roles.png" alt="Cue 多角色栏：官方 Agent 与本地自定义角色独立会话（隐私已打码）" width="84%" />
+  <img src="docs/screenshots/desktop-v05-cue-roles.png" alt="Bilah multi-peran Cue: Agent resmi dan peran kustom lokal dengan sesi independen (informasi privasi sudah disamarkan)" width="84%" />
 </p>
 
-### 4. 多账号群聊协作
+### 4. Kolaborasi Obrolan Grup Multi-Akun
 
-1. 桌面端点击左侧栏 **「多 AI 协同群聊 +」**（移动端在 **「联系人 → 我的群聊 +」** 或顶部 `+` 菜单发起），勾选网页或协议成员（含 Cue / 小豆 / Dot / Hark / Muse）或添加 **「API/CLI」** 外部模型。
-2. 在顶部工具栏可设置 **共享上下文 & 技能**、编辑成员角色与绑定 Cue 角色、**沉淀本轮结论**、开启 **新话题** 或配置 **站点适配器**。
-3. 在输入框下方选择 **并行 / 评审流 / A2A 接力** 模式，输入消息并用 `@成员`、`@渠道` 或 `全体成员` 发起协作提问。
+1. Di desktop, klik **「多 AI 协同群聊 +」** di kolom kiri (di perangkat seluler, lewat **「联系人 → 我的群聊 +」** atau menu `+` di bagian atas), centang anggota web atau anggota protokol (termasuk Cue / 小豆 / Dot / Hark / Muse), atau tambahkan model eksternal **「API/CLI」**.
+2. Di bilah alat atas, bisa mengatur **konteks bersama & Skills**, mengedit peran anggota dan mengikat peran Cue, **merangkum kesimpulan putaran ini**, membuka **topik baru**, atau mengonfigurasi **adaptator situs**.
+3. Di bawah kotak input, pilih mode **paralel / aliran peninjauan / estafet A2A**, ketik pesan, lalu gunakan `@anggota`, `@saluran`, atau `全体成员` untuk memulai pertanyaan kolaboratif.
 
-### 5. 代理池、订阅测速与全局二级中转代理（桌面端 / 移动端）
+### 5. Kumpulan Proxy, Uji Kecepatan Langganan, dan Proxy Relay Dua Lapis Global (Desktop / Seluler)
 
-#### 方式一：内置「路由器代理池」（推荐，支持订阅解析、测速与多对多绑定）
+#### Cara 1: 「路由器代理池」 Bawaan (Disarankan; mendukung parsing langganan, uji kecepatan, dan pengikatan banyak-ke-banyak)
 
-1. 在左侧栏切换到 **「代理池」** 或从 **设置 → 管理代理池** 打开弹窗，点击 **「+ 新建池」**，支持两种节点来源：
-   - **订阅节点（桌面端）**：直接粘贴机场订阅链接（Clash YAML / Base64）或 `vmess://` / `vless://` / `ss://` / `trojan://` / `hysteria2://` / `tuic://` 节点链接并点击 **「拉取解析」**；支持关键词/地区过滤（如 `美国|日本|新加坡`）、勾选启用节点，并在内置随机本机端口隔离转发，不修改系统代理。
-   - **手动节点**：支持每行一条 HTTP / SOCKS5 节点、端口区间展开与 Resin `{account}` 粘性会话模板：
+1. Beralih ke **「代理池」** di kolom kiri atau buka popup lewat **设置 → 管理代理池**, klik **「+ 新建池」**; mendukung dua sumber node:
+   - **Node langganan (desktop)**: tempel langsung tautan langganan airport (Clash YAML / Base64) atau tautan node `vmess://` / `vless://` / `ss://` / `trojan://` / `hysteria2://` / `tuic://`, lalu klik **「拉取解析」**; mendukung penyaringan kata kunci/wilayah (mis. `美国|日本|新加坡`), mencentang node yang diaktifkan, serta meneruskan lewat port lokal acak yang terisolasi tanpa mengubah proxy sistem.
+   - **Node manual**: mendukung satu node HTTP / SOCKS5 per baris, ekspansi rentang port, dan template sesi sticky Resin `{account}`:
 
      ```text
      http://{account}:TOKEN@127.0.0.1:2260
@@ -126,25 +128,25 @@
      socks5://user:pass@1.2.3.4:1080
      ```
 
-2. 点击 **「测速」** 按当前所选服务入口真实探测延迟并支持按延迟排序或「仅留可用」；勾选 **「绕过系统 TUN 直连节点」** 可避免与本机小火箭/Clash 形成双层死循环代理；在右侧勾选批量绑定的账号并可选 **「联动默认时区」**。
-3. 账号也可在 **「账号设置 → 池内指定节点」** 中固定使用池内某个节点，或在池内开启故障自动转移切换；搭配 [Resin](https://github.com/Resinat/Resin) 的 `http://{account}:TOKEN@host:port` 模板即可实现零端口维护的粘性 IP 分配。
+2. Klik **「测速」** untuk menguji latensi secara nyata berdasarkan pintu masuk layanan yang dipilih saat ini, serta mendukung pengurutan berdasarkan latensi atau 「仅留可用」; centang **「绕过系统 TUN 直连节点」** untuk menghindari terbentuknya proxy berlapis ganda yang berputar (dead loop) dengan 小火箭/Clash di perangkat ini; di sisi kanan, centang akun yang akan diikat secara massal dan secara opsional pilih **「联动默认时区」**.
+3. Akun juga bisa memakai node tertentu di dalam pool secara tetap lewat **「账号设置 → 池内指定节点」**, atau mengaktifkan pengalihan otomatis saat gagal di dalam pool; dipadukan dengan template `http://{account}:TOKEN@host:port` dari [Resin](https://github.com/Resinat/Resin), alokasi IP sticky bisa dilakukan tanpa perlu memelihara port.
 
-#### 方式二：全局前置线路代理（二级链式代理：前置线路 → 落地 IP）
+#### Cara 2: Proxy Jalur Depan Global (Proxy Berantai Dua Lapis: Jalur Depan → IP Tujuan)
 
-1. 当需要让家宽/静态住宅落地 IP 经由高速中转线路访问，且本机不想开启系统全局代理时，在 **「路由器代理池」** 顶部勾选 **「全局前置线路代理（二级中转，免开本机系统代理）」**。
-2. 选择一个中转代理池（或特定池内节点）或直接手填前置节点地址（如 `http://127.0.0.1:7890` / `socks5://...`），按需勾选 **「绕过系统 TUN 直连节点」** 后点击 **「保存前置线路」**。
-3. 打开对应账号的 **「账号设置」**，勾选 **「经全局前置线路中转（二级链式代理：前置线路 → 落地 IP）」**，叠号会在本地自动建立链式隧道完成「前置线路 → 落地 IP」双层访问。
+1. Saat IP tujuan berupa broadband rumahan / IP residensial statis perlu diakses lewat jalur relay berkecepatan tinggi, dan perangkat ini tidak ingin mengaktifkan proxy global sistem, centang **「全局前置线路代理（二级中转，免开本机系统代理）」** di bagian atas **「路由器代理池」**.
+2. Pilih satu kumpulan proxy relay (atau node tertentu di dalam pool) atau isi langsung alamat node depan (mis. `http://127.0.0.1:7890` / `socks5://...`); bila perlu, centang **「绕过系统 TUN 直连节点」**, lalu klik **「保存前置线路」**.
+3. Buka **「账号设置」** untuk akun terkait, centang **「经全局前置线路中转（二级链式代理：前置线路 → 落地 IP）」**; 叠号 akan otomatis membangun terowongan berantai secara lokal untuk menyelesaikan akses dua lapis 「前置线路 → 落地 IP」.
 
 <p align="center">
-  <img src="docs/screenshots/desktop-v05-proxy-pool.png" alt="路由器代理池与全局前置线路二级中转设置（订阅与节点隐私已打码）" width="84%" />
+  <img src="docs/screenshots/desktop-v05-proxy-pool.png" alt="Kumpulan proxy router dan pengaturan relay dua lapis jalur depan global (informasi privasi langganan dan node sudah disamarkan)" width="84%" />
 </p>
 
-#### 方式三：单账号绑定 Clash Verge 多端口（Windows / macOS）
+#### Cara 3: Satu Akun Mengikat Multi-Port Clash Verge (Windows / macOS)
 
-1. **添加全局扩展脚本**：打开 **Clash Verge**，进入左侧 **「订阅」** 页面，找到 **「全局扩展脚本」**，右键选择 **「编辑文件」**，写入以下脚本：
+1. **Tambahkan skrip ekstensi global**: buka **Clash Verge**, masuk ke halaman **「订阅」** di sebelah kiri, temukan **「全局扩展脚本」**, klik kanan dan pilih **「编辑文件」**, lalu tulis skrip berikut:
 
    <p align="center">
-     <img src="docs/screenshots/clash-verge-script.jpg" alt="Clash Verge 全局扩展脚本右键编辑" width="76%" />
+     <img src="docs/screenshots/clash-verge-script.jpg" alt="Klik kanan untuk mengedit skrip ekstensi global Clash Verge" width="76%" />
    </p>
 
    ```js
@@ -173,168 +175,168 @@
    }
    ```
 
-2. **为每个出口分组选择节点**：保存并启用脚本后，在 Clash Verge 左侧 **「代理」** 页面会出现 `账号1出口`、`账号2出口` 等策略组，分别为每个分组选择不同的代理节点。
+2. **Pilih node untuk setiap grup出口**: setelah skrip disimpan dan diaktifkan, di halaman **「代理」** di sebelah kiri Clash Verge akan muncul grup kebijakan seperti `账号1出口`, `账号2出口`, dst.; pilih node proxy yang berbeda untuk masing-masing grup.
 
    <p align="center">
-     <img src="docs/screenshots/clash-verge-groups.jpg" alt="Clash Verge 为每个账号策略组选择不同节点" width="76%" />
+     <img src="docs/screenshots/clash-verge-groups.jpg" alt="Pilih node yang berbeda untuk setiap grup kebijakan akun di Clash Verge" width="76%" />
    </p>
-3. **在叠号中绑定端口并测试**：打开叠号对应账号的 **「账号设置」**，在 **「独立代理（HTTP / SOCKS5）」** 中填入对应本地代理地址（如 `http://127.0.0.1:17891` ～ `http://127.0.0.1:17895`），点击 **「测速查IP」** 验证出口 IP 即可；也可在下方搭配 **「自定义时区」**。
+3. **Ikat port di 叠号 dan uji**: buka **「账号设置」** untuk akun terkait di 叠号, di **「独立代理（HTTP / SOCKS5）」** isi alamat proxy lokal yang sesuai (mis. `http://127.0.0.1:17891` sampai `http://127.0.0.1:17895`), klik **「测速查IP」** untuk memverifikasi IP keluar; di bawahnya juga bisa dipadukan dengan **「自定义时区」**.
 
-> **平台补充说明**：Android 由于系统机制限制，暂不支持为每个账号单独配置底层独立代理；macOS / iOS 使用 Shadowrocket（小火箭）无法按端口分流，可使用内置「订阅节点」代理池或支持多 `listeners` 入站的 Clash 类客户端。
+> **Catatan tambahan platform**: Android, karena keterbatasan mekanisme sistem, untuk sementara tidak mendukung konfigurasi proxy independen di lapisan bawah untuk setiap akun; di macOS / iOS, Shadowrocket (小火箭) tidak bisa membagi lalu lintas berdasarkan port, sehingga bisa memakai kumpulan proxy 「订阅节点」 bawaan atau klien sejenis Clash yang mendukung banyak inbound `listeners`.
 
 <p align="center">
-  <img src="docs/screenshots/proxy-muse1.jpg" alt="Muse1 独立代理配置" width="240" />
-  <img src="docs/screenshots/proxy-muse2.jpg" alt="Muse2 独立代理配置" width="240" />
-  <img src="docs/screenshots/proxy-muse3.jpg" alt="Muse3 独立代理配置" width="240" />
+  <img src="docs/screenshots/proxy-muse1.jpg" alt="Konfigurasi proxy independen Muse1" width="240" />
+  <img src="docs/screenshots/proxy-muse2.jpg" alt="Konfigurasi proxy independen Muse2" width="240" />
+  <img src="docs/screenshots/proxy-muse3.jpg" alt="Konfigurasi proxy independen Muse3" width="240" />
 </p>
 
-### 6. 导入 Cookie 登录（解决 Google OAuth 无法内嵌登录）
+### 6. Impor Login Cookie (Mengatasi Google OAuth yang Tidak Bisa Login di Dalam Aplikasi)
 
-1. **两种 Cookie 导入方式的区别（Muse · Meta）**：
-   - **仅导入 `muse.ai` 的 Cookie**（如复制 `Cookie:` 请求头或仅导出 `muse.ai` 单域）：可以**正常登录使用 Muse 对话、Space 与同步额度**；但由于 `muse.ai` 页面本身不返回邮箱且缺少 `.meta.com` 凭据，**无法自动识别邮箱**（Muse 设置里点「Meta 账户」也会处于未登录状态）。此时账号会显示为「已登录账号」，可在新增时填写备注名，或点击卡片下方的 **「手动改名」** 自行命名。
-   - **同时导入 `muse.ai` + `meta.com` 的 Cookie（推荐）**：不仅能正常使用 Muse，应用还会**自动从 Meta 账户中心（`accountscenter.meta.com`）识别并更新真实邮箱**，点开「Meta 账户」也会保持已登录状态。
-2. **多域名 Cookie 导出方法**：推荐使用 Chrome 插件 **Get cookies.txt LOCALLY**，点击 **Export All Cookies**（或在 `muse.ai` 与 `accountscenter.meta.com` 页面分别点右上角 **Copy** 后上下拼接）得到 Netscape `cookies.txt` 或 JSON 数组后直接粘贴；应用会自动过滤，只导入当前服务允许域名（`.muse.ai`、`.meta.com` 等）的 Cookie，无需担心混入其他网站。
-3. **导入操作入口**：点击服务栏右上角 **「+ 新增」**，在 **「导入 Cookie（可选）」** 中粘贴后点击 **「创建并打开」** 即可直接进入已登录状态；也可在已有账号的 **「账号设置（编辑图标）」** 中粘贴并点击 **「导入 Cookie」** 覆盖更新。
+1. **Perbedaan dua cara impor Cookie (Muse · Meta)**:
+   - **Hanya mengimpor Cookie `muse.ai`** (mis. menyalin header permintaan `Cookie:` atau hanya mengekspor satu domain `muse.ai`): bisa **login dan memakai percakapan, Space, serta sinkronisasi kuota Muse secara normal**; tetapi karena halaman `muse.ai` sendiri tidak mengembalikan email dan tidak memiliki kredensial `.meta.com`, **email tidak bisa dikenali otomatis** (di pengaturan Muse, klik 「Meta 账户」 juga akan berstatus belum login). Dalam kondisi ini akun akan tampil sebagai 「已登录账号」; bisa mengisi nama catatan saat menambah akun, atau mengklik **「手动改名」** di bawah kartu untuk memberi nama sendiri.
+   - **Mengimpor Cookie `muse.ai` + `meta.com` sekaligus (disarankan)**: selain bisa memakai Muse secara normal, aplikasi juga akan **otomatis mengenali dan memperbarui email asli dari Pusat Akun Meta (`accountscenter.meta.com`)**, dan saat membuka 「Meta 账户」 statusnya tetap login.
+2. **Cara mengekspor Cookie multi-domain**: disarankan memakai ekstensi Chrome **Get cookies.txt LOCALLY**, klik **Export All Cookies** (atau klik **Copy** di kanan atas pada halaman `muse.ai` dan `accountscenter.meta.com` masing-masing, lalu gabungkan hasilnya secara berurutan dari atas ke bawah) untuk mendapatkan `cookies.txt` format Netscape atau array JSON, lalu tempel langsung; aplikasi akan menyaring otomatis dan hanya mengimpor Cookie dari domain yang diizinkan untuk layanan saat ini (`.muse.ai`, `.meta.com`, dll.), jadi tidak perlu khawatir tercampur Cookie situs lain.
+3. **Pintu masuk operasi impor**: klik **「+ 新增」** di kanan atas kolom layanan, tempel di **「导入 Cookie（可选）」**, lalu klik **「创建并打开」** untuk langsung masuk dalam status sudah login; bisa juga menempel di **「账号设置（编辑图标）」** pada akun yang sudah ada, lalu klik **「导入 Cookie」** untuk menimpa dan memperbarui.
 
-### 7. 多端加密同步（桌面端 ↔ iOS / Android）
+### 7. Sinkronisasi Terenkripsi Multi-Perangkat (Desktop ↔ iOS / Android)
 
-1. **同步范围控制**：同步面板顶部可展开 **「选择账号」** 按需勾选同步成员，并可按需勾选 **「同步 / 导出时包含账号代理配置」**（跨设备默认关闭）。
-2. **局域网直传扫码（默认）**：
-   - 发送端在桌面端 **「同步」** 或移动端 **「我的 → 多端加密同步」** 点击 **「开启共享」**，自动过滤 TUN/虚拟网卡并生成二维码（3 分钟或最多 3 次拉取后关闭）。
-   - iOS / Android 端在同局域网下点击 **「扫码直接同步」** 即可完成拉取、解密与增量合并；桌面端也可直接粘贴 `maam-sync://...` 同步串拉取。
-3. **官网 / Cloudflare 加密中转通道（默认关闭，按需开启）**：
-   - 跨网络或代理限制局域网直连时，可在发送端勾选 **「启用官网 / Cloudflare 加密中转通道」**（内置默认通道 `https://sync.ldjx7.qzz.io`，也支持自建 `relay-worker/`）。
-   - 每次同步本地随机生成一次性 256-bit 密钥做 `AES-256-GCM` 端到端加密，密钥仅含于二维码/同步串 `#` 片段中且绝不上传服务端，3 分钟或拉取上限后自动彻底销毁。
-4. **多后端云端自动同步（WebDAV / GitHub 私有 Gist / 自建 Cloudflare / 自定义 HTTP）**：
-   - 切换至 **「云端自动同步」** 标签页选择任意私有存储后端（`WebDAV`、`GitHub Gist` PAT 留空自动建私有 Gist、自建 `Cloudflare Worker` 持久化槽位、或支持 `GET/PUT` 的自定义 HTTP/S3/R2 端点），输入至少 4 位端到端加密口令即可上传或拉取。
-   - 在 **「无感自动同步」** 中可开启 **启动自动拉取**、**账号登录 / 导入 Cookie 后即时自动推送**、**切回前台 / 切到失效账号时自动拉取恢复** 与 **后台定时推送**（按单账号登录时间戳合并防旧覆盖新）；支持生成 `maam-cloud-cfg://` 配置二维码供其他设备扫码一键绑定。
-5. **`.maam` 加密备份文件**：
-   - 切换至 **「加密备份文件」** 标签页，设置口令即可导出/导入 `.maam` 加密包，落盘按只增不删原则合并，保留接收端已有数据。
+1. **Pengendalian cakupan sinkronisasi**: di bagian atas panel sinkronisasi, buka **「选择账号」** untuk mencentang anggota yang akan disinkronkan sesuai kebutuhan, dan bila perlu centang **「同步 / 导出时包含账号代理配置」** (default mati untuk lintas perangkat).
+2. **Transfer langsung LAN dengan pindai kode QR (default)**:
+   - Di perangkat pengirim, di desktop klik **「同步」** atau di perangkat seluler buka **「我的 → 多端加密同步」**, lalu klik **「开启共享」**; aplikasi otomatis menyaring kartu jaringan TUN/virtual dan membuat kode QR (otomatis menutup setelah 3 menit atau maksimal 3 kali pengambilan).
+   - Di iOS / Android yang berada di LAN yang sama, klik **「扫码直接同步」** untuk menyelesaikan pengambilan, dekripsi, dan penggabungan inkremental; di desktop juga bisa langsung menempel string sinkronisasi `maam-sync://...` untuk mengambil.
+3. **Saluran relay terenkripsi situs resmi / Cloudflare (default mati, aktifkan bila perlu)**:
+   - Saat lintas jaringan atau proxy membatasi koneksi langsung LAN, di perangkat pengirim centang **「启用官网 / Cloudflare 加密中转通道」** (saluran bawaan `https://sync.ldjx7.qzz.io`, juga mendukung pembangunan sendiri `relay-worker/`).
+   - Setiap sinkronisasi membuat kunci 256-bit sekali pakai secara lokal untuk enkripsi ujung-ke-ujung `AES-256-GCM`; kunci hanya ada di fragmen `#` pada kode QR/string sinkronisasi dan tidak pernah diunggah ke server; setelah 3 menit atau setelah mencapai batas pengambilan, kunci akan dihancurkan sepenuhnya secara otomatis.
+4. **Sinkronisasi otomatis cloud multi-backend (WebDAV / Gist Privat GitHub / Cloudflare yang Dibangun Sendiri / HTTP Kustom)**:
+   - Beralih ke tab **「云端自动同步」**, pilih salah satu backend penyimpanan privat (`WebDAV`, `GitHub Gist` — PAT dikosongkan akan otomatis membuat Gist privat, `Cloudflare Worker` yang dibangun sendiri dengan slot persisten, atau endpoint HTTP kustom / S3 / R2 yang mendukung `GET/PUT`), masukkan kata sandi enkripsi ujung-ke-ujung minimal 4 karakter, lalu unggah atau ambil.
+   - Di **「无感自动同步」**, bisa mengaktifkan **pengambilan otomatis saat aplikasi dimulai**, **dorongan otomatis instan setelah akun login / Cookie diimpor**, **pengambilan dan pemulihan otomatis saat kembali ke foreground / beralih ke akun yang kedaluwarsa**, dan **dorongan terjadwal di latar belakang** (penggabungan berdasarkan timestamp login per akun untuk mencegah data lama menimpa data baru); mendukung pembuatan kode QR konfigurasi `maam-cloud-cfg://` agar perangkat lain bisa memindai dan langsung terikat.
+5. **File cadangan terenkripsi `.maam`**:
+   - Beralih ke tab **「加密备份文件」**, atur kata sandi untuk mengekspor/mengimpor paket terenkripsi `.maam`; saat disimpan, penggabungan mengikuti prinsip hanya tambah dan tidak hapus, sehingga data yang sudah ada di perangkat penerima tetap dipertahankan.
 
 ---
 
-## 界面预览
+## Pratinjau Antarmuka
 
-### 桌面端实机预览（v0.5，敏感信息已脱敏）
+### Pratinjau Langsung Desktop (v0.5, informasi sensitif sudah disamarkan)
 
 <p align="center">
-  <img src="docs/screenshots/desktop-v05-overview.png" alt="v0.5 桌面端主界面：微信风格三栏布局、全平台列表与紧凑额度行" width="90%" />
+  <img src="docs/screenshots/desktop-v05-overview.png" alt="Antarmuka utama desktop v0.5: tata letak tiga kolom ala WeChat, daftar semua platform, dan baris kuota ringkas" width="90%" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/desktop-v05-settings-general.png" alt="桌面端设置：语言、字体与界面缩放、托盘、自动审批与协议直连" width="49%" />
-  <img src="docs/screenshots/desktop-v05-settings-notify.png" alt="桌面端设置：消息提醒与提示音、保活间隔与快捷键" width="49%" />
+  <img src="docs/screenshots/desktop-v05-settings-general.png" alt="Pengaturan desktop: bahasa, skala font dan antarmuka, tray, persetujuan otomatis, dan koneksi langsung protokol" width="49%" />
+  <img src="docs/screenshots/desktop-v05-settings-notify.png" alt="Pengaturan desktop: pengingat pesan dan suara pemberitahuan, interval keep-alive, dan pintasan" width="49%" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/desktop-v05-proxy-pool.png" alt="路由器代理池：订阅节点解析与全局前置线路二级中转" width="49%" />
-  <img src="docs/screenshots/desktop-v05-cue-roles.png" alt="Cue 多角色栏：官方 Agent 同步与自定义角色独立会话" width="49%" />
+  <img src="docs/screenshots/desktop-v05-proxy-pool.png" alt="Kumpulan proxy router: parsing node langganan dan relay dua lapis jalur depan global" width="49%" />
+  <img src="docs/screenshots/desktop-v05-cue-roles.png" alt="Bilah multi-peran Cue: sinkronisasi Agent resmi dan sesi independen peran kustom" width="49%" />
 </p>
 
-### 群聊与导入登录（桌面端）
+### Obrolan Grup dan Login dengan Impor (Desktop)
 
 <p align="center">
-  <img src="docs/screenshots/desktop-group-chat.png" alt="多账号群聊协作（A2A 接力与外部 Agent）" width="49%" />
-  <img src="docs/screenshots/desktop-cookie-import.png" alt="新增账号直接导入 Cookie" width="49%" />
+  <img src="docs/screenshots/desktop-group-chat.png" alt="Kolaborasi obrolan grup multi-akun (estafet A2A dan Agent eksternal)" width="49%" />
+  <img src="docs/screenshots/desktop-cookie-import.png" alt="Menambah akun baru dengan impor Cookie langsung" width="49%" />
 </p>
 
 ### macOS
 
 <p align="center">
-  <img src="docs/screenshots/macos-muse.png" alt="macOS Muse 多账号管理与额度同步" width="49%" />
-  <img src="docs/screenshots/macos-hark.png" alt="macOS Hark 账号与双上限额度" width="49%" />
+  <img src="docs/screenshots/macos-muse.png" alt="Manajemen multi-akun Muse dan sinkronisasi kuota di macOS" width="49%" />
+  <img src="docs/screenshots/macos-hark.png" alt="Akun Hark dan kuota batas atas ganda di macOS" width="49%" />
 </p>
 
 ### Windows
 
 <p align="center">
-  <img src="docs/screenshots/windows-muse.png" alt="Windows Muse 多账号管理与额度同步" width="49%" />
-  <img src="docs/screenshots/windows-hark.png" alt="Windows Hark 账号与双上限额度" width="49%" />
+  <img src="docs/screenshots/windows-muse.png" alt="Manajemen multi-akun Muse dan sinkronisasi kuota di Windows" width="49%" />
+  <img src="docs/screenshots/windows-hark.png" alt="Akun Hark dan kuota batas atas ganda di Windows" width="49%" />
 </p>
 
 ### Android
 
 <p align="center">
-  <img src="docs/screenshots/android-muse-accounts.png" alt="Android Muse 多账号与额度" width="210" />
-  <img src="docs/screenshots/android-hark-accounts.png" alt="Android Hark 账号与双上限额度" width="210" />
-  <img src="docs/screenshots/android-muse-chat.png" alt="Android 独立会话隔离界面" width="210" />
-  <img src="docs/screenshots/android-update-modal.png" alt="Android 应用内检查更新" width="210" />
+  <img src="docs/screenshots/android-muse-accounts.png" alt="Multi-akun dan kuota Muse di Android" width="210" />
+  <img src="docs/screenshots/android-hark-accounts.png" alt="Akun Hark dan kuota batas atas ganda di Android" width="210" />
+  <img src="docs/screenshots/android-muse-chat.png" alt="Antarmuka isolasi sesi independen di Android" width="210" />
+  <img src="docs/screenshots/android-update-modal.png" alt="Pemeriksaan pembaruan di dalam aplikasi Android" width="210" />
 </p>
 
 ---
 
-## 下载与安装
+## Unduh & Instalasi
 
-前往 [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases) 下载对应平台安装包：
+Kunjungi [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases) untuk mengunduh paket instalasi sesuai platform:
 
-| 平台 | 下载文件 | 架构 / 系统要求 |
+| Platform | File Unduhan | Arsitektur / Persyaratan Sistem |
 | --- | --- | --- |
-| macOS | `account-manager-macos-universal.dmg` | Apple Silicon & Intel（macOS 14.0+） |
-| Windows | `account-manager-windows-x64-setup.exe` | x64（Windows 10 / 11） |
-| Android | `account-manager-android-universal-release.apk` | 通用 ABI（Android 7.0+） |
-| iOS | `account-manager-ios-unsigned.ipa` | arm64 未签名安装包（iOS 17.0+，需自签） |
+| macOS | `account-manager-macos-universal.dmg` | Apple Silicon & Intel (macOS 14.0+) |
+| Windows | `account-manager-windows-x64-setup.exe` | x64 (Windows 10 / 11) |
+| Android | `account-manager-android-universal-release.apk` | ABI universal (Android 7.0+) |
+| iOS | `account-manager-ios-unsigned.ipa` | Paket arm64 tanpa tanda tangan (iOS 17.0+, perlu self-sign) |
 
-> `account-manager-macos-universal.app.tar.gz` 仅用于 macOS 应用内自动更新，首次安装请下载 `.dmg`。
+> `account-manager-macos-universal.app.tar.gz` hanya digunakan untuk pembaruan otomatis di dalam aplikasi macOS; untuk instalasi pertama, unduh file `.dmg`.
 
-### macOS 安装注意事项
+### Catatan Instalasi macOS
 
-1. **拖入应用程序目录**：打开 `account-manager-macos-universal.dmg` 后，请务必将 `叠号.app` 拖入 `/Applications`（应用程序）文件夹再启动。切勿直接在 DMG 挂载镜像中运行，否则无法写入替换，应用内自动更新将改为打开解压目录提示手动替换。
-2. **提示「“叠号”已损坏，无法打开」或「无法验证开发者」**：
-   - 因未购买 Apple 付费开发者证书签名与公证（Notarization），macOS Gatekeeper 会对浏览器下载的应用附加隔离属性 `com.apple.quarantine`，从而触发「已损坏」拦截提示。
-   - **解决方法一（推荐，终端移除隔离属性）**：
+1. **Seret ke folder Aplikasi**: setelah membuka `account-manager-macos-universal.dmg`, pastikan menyeret `叠号.app` ke folder `/Applications` (Aplikasi) sebelum menjalankannya. Jangan menjalankannya langsung dari image DMG yang ter-mount, karena aplikasi tidak bisa menulis/mengganti file; pembaruan otomatis di dalam aplikasi akan berubah menjadi membuka folder hasil ekstraksi dan meminta penggantian manual.
+2. **Muncul peringatan 「“叠号”已损坏，无法打开」 atau 「无法验证开发者」**:
+   - Karena tidak membeli sertifikat developer berbayar Apple untuk penandatanganan dan notarization, Gatekeeper macOS akan menambahkan atribut karantina `com.apple.quarantine` pada aplikasi yang diunduh lewat browser, sehingga memicu peringatan pemblokiran 「已损坏」.
+   - **Solusi 1 (disarankan, hapus atribut karantina lewat terminal)**:
 
      ```bash
      xattr -rd com.apple.quarantine /Applications/叠号.app
      ```
 
-     若提示权限不足，可使用：
+     Jika muncul peringatan izin tidak cukup, gunakan:
 
      ```bash
      sudo xattr -rd com.apple.quarantine /Applications/叠号.app
      ```
 
-   - **解决方法二（系统设置放行）**：先点击一次「取消」，随后打开「系统设置 → 隐私与安全性」，在页面底部找到被拦截提示并点击「仍要打开」。
-   - 若直接打开 `.dmg` 也提示异常，可先在终端对 `.dmg` 执行一次 `xattr -d com.apple.quarantine ~/Downloads/account-manager-macos-universal.dmg`。
-3. **数据保留**：账号配置保存在 `~/Library/Application Support/com.ldjx.accountmanager/`，Web 登录态保存在系统 `WKWebsiteDataStore` 中。后续覆盖安装或应用内更新均不会丢失已登录账号。
+   - **Solusi 2 (izinkan lewat Pengaturan Sistem)**: klik 「取消」 sekali, lalu buka 「系统设置 → 隐私与安全性」, temukan peringatan pemblokiran di bagian bawah halaman dan klik 「仍要打开」.
+   - Jika membuka `.dmg` langsung juga memunculkan peringatan abnormal, jalankan dulu di terminal `xattr -d com.apple.quarantine ~/Downloads/account-manager-macos-universal.dmg` pada file `.dmg` tersebut.
+3. **Data tetap tersimpan**: konfigurasi akun disimpan di `~/Library/Application Support/com.ldjx.accountmanager/`, sedangkan status login web disimpan di `WKWebsiteDataStore` sistem. Instalasi menimpa berikutnya atau pembaruan di dalam aplikasi tidak akan menghilangkan akun yang sudah login.
 
-### Windows 安装注意事项
+### Catatan Instalasi Windows
 
-1. **SmartScreen 安全拦截（「Windows 已保护你的电脑」）**：
-   - 因安装包未使用付费 EV/OV 代码签名证书签名，首次运行 `account-manager-windows-x64-setup.exe` 时 Microsoft Defender SmartScreen 可能弹出拦截窗口。
-   - 点击窗口中的 **「更多信息」**，再点击 **「仍要运行」** 即可正常安装。
-2. **安全软件误报与校验**：
-   - 若杀毒软件误报拦截，可在 Release 页面查看 `latest.json` 中 `platforms.windows.sha256` 的官方哈希，与本地安装包核对一致后放行：
+1. **Pemblokiran SmartScreen («Windows 已保护你的电脑»)**:
+   - Karena paket instalasi tidak ditandatangani dengan sertifikat penandatanganan kode EV/OV berbayar, saat pertama kali menjalankan `account-manager-windows-x64-setup.exe`, Microsoft Defender SmartScreen mungkin menampilkan jendela pemblokiran.
+   - Klik **「更多信息」** di jendela tersebut, lalu klik **「仍要运行」** untuk melanjutkan instalasi secara normal.
+2. **Salah deteksi antivirus & verifikasi**:
+   - Jika antivirus salah mendeteksi dan memblokir, periksa hash resmi `platforms.windows.sha256` di `latest.json` pada halaman Release, bandingkan dengan paket instalasi lokal, lalu izinkan setelah cocok:
 
      ```powershell
      Get-FileHash .\account-manager-windows-x64-setup.exe -Algorithm SHA256
      ```
 
-3. **WebView2 运行时依赖**：
-   - 依赖系统内置的 Microsoft Edge WebView2 Runtime。Windows 11 默认已自带；部分精简版或老旧 Windows 10 若首次打开空白或无法启动，请前往 [Microsoft Edge WebView2 官方下载页](https://developer.microsoft.com/microsoft-edge/webview2/) 安装「常青独立安装程序（x64）」。
-4. **安装权限与数据保留**：
-   - 如安装到受系统保护目录需通过 UAC 授权。账号配置与各账号独立 WebView2 数据目录均保存在 `%APPDATA%\com.ldjx.accountmanager\`，覆盖安装或应用内更新均不会清除已有登录状态。
+3. **Ketergantungan runtime WebView2**:
+   - Bergantung pada Microsoft Edge WebView2 Runtime yang terpasang di sistem. Windows 11 sudah menyertakannya secara default; sebagian Windows 10 versi ringkas atau lama yang menampilkan halaman kosong saat pertama dibuka atau tidak bisa dijalankan, silakan kunjungi [halaman unduhan resmi Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) untuk memasang «Evergreen Standalone Installer (x64)».
+4. **Izin instalasi & data tetap tersimpan**:
+   - Jika memasang ke direktori yang dilindungi sistem, diperlukan otorisasi UAC. Konfigurasi akun dan direktori data WebView2 independen tiap akun disimpan di `%APPDATA%\com.ldjx.accountmanager\`; instalasi menimpa atau pembaruan di dalam aplikasi tidak akan menghapus status login yang sudah ada.
 
-### Android 安装注意事项
+### Catatan Instalasi Android
 
-1. **允许安装未知来源应用**：首次安装 `.apk` 以及使用应用内更新时，系统会要求授予「允许安装未知来源应用」权限，授权后返回即可调起系统安装器覆盖更新。
-2. **WebView 内核要求**：多账号隔离依赖 Android System WebView 的 `MULTI_PROFILE` 能力；如提示不支持，请在应用商店或系统更新中升级 Android System WebView（或 Chrome）。
-3. **签名一致说明**：所有 Release APK 均使用固定发布密钥签名，可直接覆盖升级并完整保留多账号登录态。
+1. **Izinkan pemasangan aplikasi dari sumber tak dikenal**: saat pertama memasang `.apk` dan saat memakai pembaruan di dalam aplikasi, sistem akan meminta pemberian izin «Izinkan pemasangan aplikasi dari sumber tak dikenal»; setelah diizinkan, kembali untuk memanggil installer sistem dan menimpa pembaruan.
+2. **Persyaratan kernel WebView**: isolasi multi-akun bergantung pada kemampuan `MULTI_PROFILE` dari Android System WebView; jika muncul peringatan tidak didukung, perbarui Android System WebView (atau Chrome) lewat toko aplikasi atau pembaruan sistem.
+3. **Penjelasan konsistensi tanda tangan**: semua APK Release ditandatangani dengan kunci rilis tetap yang sama, sehingga bisa langsung menimpa untuk pemutakhiran dan status login multi-akun tetap dipertahankan sepenuhnya.
 
-### iOS 安装注意事项
+### Catatan Instalasi iOS
 
-1. **自签安装**：`account-manager-ios-unsigned.ipa` 为未签名构建，可使用 **Sideloadly / SideStore / AltStore** 搭配个人 Apple ID 自签安装到 iPhone（需 iOS 17.0+）。
-2. **首次打开信任证书**：安装后首次打开若提示「未受信任的开发者」，请前往 **「设置 → 通用 → VPN 与设备管理」** 信任对应开发者证书（iOS 16+ 如提示开启开发者模式，前往 **「设置 → 隐私与安全性 → 开发者模式」** 打开并重启即可）。
-3. **7 天续签与数据保留**：免费个人 Apple ID 签名有效期为 7 天，到期前使用同一工具和账号原位重签/续期即可保留本地账号与登录态（也可通过 SideStore 无线续签）。
-4. **权限说明**：使用扫码直传同步功能时，请按系统弹窗授予「相机」与「本地网络」权限。
+1. **Instalasi self-sign**: `account-manager-ios-unsigned.ipa` adalah build tanpa tanda tangan; bisa dipasang ke iPhone dengan self-sign memakai **Sideloadly / SideStore / AltStore** yang dipadukan dengan Apple ID pribadi (memerlukan iOS 17.0+).
+2. **Percayai sertifikat saat pertama dibuka**: jika saat pertama dibuka muncul peringatan 「未受信任的开发者」, buka **「设置 → 通用 → VPN 与设备管理」** untuk mempercayai sertifikat developer terkait (di iOS 16+, jika diminta mengaktifkan mode developer, buka **「设置 → 隐私与安全性 → 开发者模式」**, aktifkan, lalu restart).
+3. **Perpanjangan 7 hari & data tetap tersimpan**: tanda tangan Apple ID pribadi gratis berlaku 7 hari; sebelum kedaluwarsa, lakukan re-sign/perpanjang di tempat dengan alat dan akun yang sama untuk mempertahankan akun lokal dan status login (bisa juga memperpanjang secara nirkabel lewat SideStore).
+4. **Penjelasan izin**: saat memakai fungsi sinkronisasi transfer langsung dengan pindai kode QR, berikan izin 「相机」 dan 「本地网络」 sesuai popup sistem.
 
 ---
 
-## 应用内更新与发版
+## Pembaruan di Dalam Aplikasi & Rilis
 
-- **客户端检查更新**：桌面端点击左侧栏底部「更新」按钮，移动端在 **「我的 → 检查更新」** 检查最新版本，可一键下载校验安装（iOS 跳转至发布页下载最新 IPA）；启动后也会静默检查一次并展示红点提醒。
-- **维护者发布新版本**：
-  1. 同步更新 `package.json`、`package-lock.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock` 和 `src-tauri/tauri.conf.json` 中的应用版本号。
-  2. 提交并推送 `v*` 标签（GitHub Actions 将自动编译四端安装包（macOS / Windows / Android / iOS）、生成 `latest.json` 并创建 Release）：
+- **Pemeriksaan pembaruan di klien**: di desktop, klik tombol 「更新」 di bagian bawah kolom kiri; di perangkat seluler, buka **「我的 → 检查更新」** untuk memeriksa versi terbaru; bisa mengunduh, memverifikasi, dan memasang dengan sekali klik (iOS akan melompat ke halaman rilis untuk mengunduh IPA terbaru); setelah aplikasi dimulai, pemeriksaan senyap juga dilakukan sekali dan menampilkan pengingat titik merah.
+- **Maintainer merilis versi baru**:
+  1. Perbarui nomor versi aplikasi secara serempak di `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, dan `src-tauri/tauri.conf.json`.
+  2. Commit dan push tag `v*` (GitHub Actions akan otomatis mengompilasi paket instalasi empat platform (macOS / Windows / Android / iOS), membuat `latest.json`, dan membuat Release):
 
      ```bash
      git tag v0.5.0
@@ -343,9 +345,9 @@
 
 ---
 
-## 本地开发
+## Pengembangan Lokal
 
-环境要求：Node.js 22+、Rust 1.85+；Android 构建需配置 Android SDK 与 NDK 26+；iOS 构建需在 macOS 上安装 Xcode。
+Persyaratan lingkungan: Node.js 22+, Rust 1.85+; build Android memerlukan konfigurasi Android SDK dan NDK 26+; build iOS memerlukan Xcode yang terpasang di macOS.
 
 ```bash
 npm ci
@@ -357,8 +359,8 @@ cd relay-worker && npx wrangler deploy
 
 ---
 
-## 参考与致谢
+## Referensi & Ucapan Terima Kasih
 
-- [qybaihe/botark](https://github.com/qybaihe/botark)：参考了其原生协议直连工作台思路，用于完善 Muse（Noise + Protobuf）、Hark 原生会话收发及富媒体协议回传能力。
-- [Resinat/Resin](https://github.com/Resinat/Resin)：参考了其代理池网关的粘性路由（Sticky Session）与 `{account}` 会话分流设计，用于构建叠号内置路由器代理池与故障自动转移机制。
-- 本项目已加入并致谢 [LINUX DO](https://linux.do/) 开源社区，基于 [Apache-2.0](LICENSE) 协议开源。
+- [qybaihe/botark](https://github.com/qybaihe/botark): merujuk pada ide workbench koneksi langsung protokol nativenya, untuk menyempurnakan Muse (Noise + Protobuf), pengiriman/penerimaan sesi native Hark, serta kemampuan pengembalian protokol media kaya.
+- [Resinat/Resin](https://github.com/Resinat/Resin): merujuk pada desain routing sticky session dan pemisahan sesi `{account}` dari gateway kumpulan proxynya, untuk membangun kumpulan proxy router bawaan 叠号 beserta mekanisme pengalihan otomatis saat gagal.
+- Proyek ini telah bergabung dan berterima kasih kepada komunitas open source [LINUX DO](https://linux.do/), dan dirilis open source berdasarkan lisensi [Apache-2.0](LICENSE).
